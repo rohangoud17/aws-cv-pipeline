@@ -1,0 +1,20 @@
+{
+  "BucketName": "YOUR_BUCKET_NAME",
+  "Region": "us-east-1",
+  "NotificationConfig": {
+    "LambdaFunctionConfigurations": [
+      {
+        "LambdaFunctionArn": "arn:aws:lambda:YOUR_REGION:YOUR_ACCOUNT_ID:function:process-image",
+        "Events": ["s3:ObjectCreated:*"],
+        "Filter": {
+          "Key": {
+            "FilterRules": [
+              { "Name": "suffix", "Value": ".jpg" },
+              { "Name": "suffix", "Value": ".png" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
